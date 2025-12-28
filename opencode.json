@@ -1,0 +1,74 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["CLAUDE.md"],
+  "default_agent": "build",
+  "autoupdate": true,
+  "share": "manual",
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "webfetch": "allow"
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  },
+  "agent": {
+    "build": {
+      "mode": "primary",
+      "description": "Full development agent with all tools enabled",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "webfetch": true
+      }
+    },
+    "plan": {
+      "mode": "primary", 
+      "description": "Planning and analysis agent with restricted tool access",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      },
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    },
+    "code-reviewer": {
+      "description": "Reviews code for best practices and potential issues"
+    },
+    "golang-developer": {
+      "description": "Expert Golang developer for Go-specific tasks"
+    },
+    "docker-specialist": {
+      "description": "PROACTIVELY use this agent when working with Dockerfiles, container orchestration, and container security"
+    }
+  },
+  "command": {
+    "go-lint": {
+      "template": "Run linting and code quality checks using the native Go tools. Fix any issues found and report the results.",
+      "description": "Run Go linting and code quality checks"
+    },
+    "go-test": {
+      "template": "Run the test suite with coverage. Focus on any failing tests and suggest fixes.",
+      "description": "Run Go tests with coverage"
+    },
+    "commit": {
+      "template": "Use git commands to commit to the current workspace. Create a commit message with a summary line and list the changes below. Prefer amending over multiple commits.",
+      "description": "Commit the current changes"
+    },
+    "push": {
+      "template": "Push the changes in the git repository to the remote branch. DON'T ALLOW PUSHES TO MAIN!",
+      "description": "Push changes to the remote repo"
+    },
+    "pr-review": {
+      "template": "Review the open PR for the current branch using the pr-reviewer skill and post findings as a comment",
+      "description": "Use the pr-reviewer skill to review code"
+    }
+  }
+}
