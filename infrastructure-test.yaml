@@ -1,0 +1,27 @@
+apiVersion: multicloud/v1
+kind: Infrastructure
+metadata:
+  name: test-setup
+  
+spec:
+  networks:
+    - name: test-net
+      provider: mock
+      config:
+        cidr: 10.0.0.0/16
+        
+  compute:
+    - name: test-cp
+      provider: mock
+      type: vm
+      network: test-net
+      
+    - name: test-worker-1
+      provider: mock
+      type: vm
+      network: test-net
+      
+    - name: test-worker-2
+      provider: mock
+      type: vm
+      network: test-net
